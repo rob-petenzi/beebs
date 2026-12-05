@@ -25,6 +25,11 @@
    benchmarks. */
 #define SCALE_FACTOR    (REPEAT_FACTOR >> 0)
 
+int benchmark_iters(void)
+{
+   return ITERS_statemate;
+}
+
 /* MDH WCET BENCHMARK SUITE. File version $Id: statemate.c,v 1.3 2005/11/11 10:32:32 ael01 Exp $ */
 
 /*

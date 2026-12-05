@@ -25,6 +25,11 @@
    benchmarks. */
 #define SCALE_FACTOR    (REPEAT_FACTOR >> 2)
 
+int benchmark_iters(void)
+{
+   return ITERS_nsichneu;
+}
+
 /* $Id: nsichneu.c,v 1.3 2005/04/15 09:18:42 jgn Exp $ */
 
 /***************************************************************************

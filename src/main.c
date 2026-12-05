@@ -24,10 +24,16 @@
 #pragma weak main
 #pragma weak initialise_benchmark
 #pragma weak verify_benchmark
+#pragma weak benchmark_iters
+#pragma weak reset_heap
 
 int initialise_benchmark()
 {
     return 0;
+}
+
+void reset_heap(void)
+{
 }
 
 // each benchmark will need to override this function
@@ -37,10 +43,22 @@ int verify_benchmark(int unused)
     return -1;
 }
 
+/**
+ * Default iteration count for benchmarks that do not override benchmark_iters.
+ *
+ * Returns REPEAT_FACTOR.
+ */
+int __attribute__ ((weak, noinline))
+benchmark_iters (void)
+{
+    return REPEAT_FACTOR;
+}
+
 int
 main (void)
 {
   int i;
+  const int iters = benchmark_iters ();
   volatile int result;
   int correct;
 
@@ -48,7 +66,7 @@ main (void)
   initialise_benchmark ();
   start_trigger ();
 
-  for (i = 0; i < REPEAT_FACTOR; i++) {
+  for (i = 0; i < iters; i++) {
     initialise_benchmark ();
     result = benchmark ();
   }

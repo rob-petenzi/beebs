@@ -25,6 +25,11 @@
    benchmarks. */
 #define SCALE_FACTOR    (REPEAT_FACTOR >> 4)
 
+int benchmark_iters(void)
+{
+   return ITERS_bubblesort;
+}
+
 #define WORSTCASE 1
 #define FALSE 0
 #define TRUE 1

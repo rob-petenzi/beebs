@@ -25,6 +25,11 @@
    benchmarks. */
 #define SCALE_FACTOR    (REPEAT_FACTOR >> 0)
 
+int benchmark_iters(void)
+{
+   return ITERS_tarai;
+}
+
 int tarai(int x, int y, int z)
 {
     int ox = x;

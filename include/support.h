@@ -28,7 +28,9 @@
 #include "boardsupport.h"
 #else
 // Default board support is here
+#ifndef BOARD_REPEAT_FACTOR
 #define BOARD_REPEAT_FACTOR   1
+#endif
 #endif
 
 #ifndef BOARD_REPEAT_FACTOR
@@ -52,9 +54,28 @@
 #warning No chipsupport.h
 #endif
 
+#define ITERS_nsichneu   40
+#define ITERS_compress   60
+#define ITERS_insertsort 400
+#define ITERS_dijkstra   1
+#define ITERS_bubblesort 4
+#define ITERS_tarai      400
+#define ITERS_statemate  150
+#define ITERS_qsort      150
+
 void initialise_board(void);
 int verify_benchmark(int result);
 void start_trigger(void);
 void stop_trigger(void);
+void reset_heap(void);
+
+/**
+ * Return the iteration count executed inside the timed loop in main.c.
+ *
+ * Preconditions: None.
+ * Returns a positive integer iteration count (defaults to REPEAT_FACTOR via
+ * the weak definition in main.c unless overridden by the benchmark).
+ */
+int benchmark_iters(void) __attribute__ ((noinline));
 
 int benchmark (void) __attribute__ ((noinline));

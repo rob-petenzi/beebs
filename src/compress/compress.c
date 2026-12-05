@@ -51,6 +51,11 @@
 // benchmarks
 #define SCALE_FACTOR    (REPEAT_FACTOR >> 0)
 
+int benchmark_iters(void)
+{
+   return ITERS_compress;
+}
+
 
 /* #define DO_TRACING */
 

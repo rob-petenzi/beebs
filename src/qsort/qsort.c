@@ -25,6 +25,11 @@
    benchmarks. */
 #define SCALE_FACTOR    (REPEAT_FACTOR >> 0)
 
+int benchmark_iters(void)
+{
+   return ITERS_qsort;
+}
+
 /*************************************************************************/
 /*                                                                       */
 /*   SNU-RT Benchmark Suite for Worst Case Timing Analysis               */
@@ -77,6 +82,17 @@ float arr[20] = {
   5, 4, 10.3, 1.1, 5.7, 100, 231, 111, 49.5, 99,
   10, 150, 222.22, 101, 77, 44, 35, 20.54, 99.99, 88.88
 };
+
+static const float initial_arr[20] = {
+  5, 4, 10.3, 1.1, 5.7, 100, 231, 111, 49.5, 99,
+  10, 150, 222.22, 101, 77, 44, 35, 20.54, 99.99, 88.88
+};
+
+void initialise_benchmark(void) {
+  for (int i = 0; i < 20; i++) {
+    arr[i] = initial_arr[i];
+  }
+}
 
 int istack[100];
 

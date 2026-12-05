@@ -32,6 +32,11 @@
    benchmarks. */
 #define SCALE_FACTOR    (REPEAT_FACTOR >> 9)
 
+int benchmark_iters(void)
+{
+   return ITERS_dijkstra;
+}
+
 #define NUM_NODES                          10
 #define NONE                               9999
 
@@ -161,6 +166,12 @@ int dijkstra(int chStart, int chEnd)
 
 int output[NUM_NODES * NUM_NODES];
 int output_count = 0;
+
+void initialise_benchmark(void) {
+   qHead = NULL;
+   g_qCount = 0;
+   reset_heap();
+}
 
 int benchmark() {
    int i,j;
