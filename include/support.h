@@ -66,6 +66,7 @@
 void initialise_board(void);
 int verify_benchmark(int result);
 void start_trigger(void);
+void split_trigger(void);
 void stop_trigger(void);
 void reset_heap(void);
 

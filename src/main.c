@@ -26,6 +26,7 @@
 #pragma weak verify_benchmark
 #pragma weak benchmark_iters
 #pragma weak reset_heap
+#pragma weak split_trigger
 
 int initialise_benchmark()
 {
@@ -33,6 +34,10 @@ int initialise_benchmark()
 }
 
 void reset_heap(void)
+{
+}
+
+void split_trigger(void)
 {
 }
 
@@ -66,7 +71,14 @@ main (void)
   initialise_benchmark ();
   start_trigger ();
 
-  for (i = 0; i < iters; i++) {
+  if (iters > 0) {
+    initialise_benchmark ();
+    result = benchmark ();
+  }
+
+  split_trigger ();
+
+  for (i = 1; i < iters; i++) {
     initialise_benchmark ();
     result = benchmark ();
   }
